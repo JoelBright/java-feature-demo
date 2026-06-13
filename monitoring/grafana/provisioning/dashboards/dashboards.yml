@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: interview-platform
+    orgId: 1
+    folder: Interview Platform
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: product-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/v1/products/**
+        - id: inventory-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/inventory/**
+        - id: order-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/v1/orders/**
+        - id: notification-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/v1/notifications/**
+        - id: analytics-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/v1/analytics/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+
+management.zipkin.tracing:
+  endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
