@@ -189,6 +189,7 @@ Expected local infrastructure includes:
 - Load-test notes: `load-tests/README.md`
 - Prometheus config: `monitoring/prometheus/prometheus.yml`
 - Grafana assets: `monitoring/grafana/...`
+- Canonical execution plan: `docs/next-steps-plan.md`
 
 ## Key interview-ready features already implemented
 
@@ -209,12 +210,17 @@ Expected local infrastructure includes:
 
 ## Known testing status
 
-Current testing picture before the next debugging pass:
+Current testing picture:
 
 - Contract tests exist and run.
-- Docker-backed integration tests exist.
+- `inventory-service` already has fast service, mapper, and entity tests plus the optimistic-locking integration test.
+- `order-service` still only has the outbox integration test, so its fast unit coverage remains the main gap.
 - `product-service` Redis-backed integration testing has already shown positive results.
-- `inventory-service` and `order-service` still need final cleanup so the full Docker-backed suite passes consistently.
+
+## Planning source of truth
+
+- Keep `docs/next-steps-plan.md` as the primary execution plan.
+- Use this file for quick architecture and testing reference, not for task ordering.
 
 ## Known debugging hotspots
 
@@ -230,11 +236,9 @@ Current testing picture before the next debugging pass:
 
 ## Suggested next steps
 
-1. Finish stabilizing Docker-backed integration tests.
-2. Re-run JaCoCo coverage with a fully green suite.
-3. Add deeper unit coverage in `order-service`.
-4. Add deeper unit coverage in `inventory-service`.
-5. Add CI-based report publishing.
+1. Follow `docs/next-steps-plan.md` for the current execution order.
+2. Focus first on `order-service` fast tests and the next coverage refresh.
+3. Use this file as a quick reference, not as the planning source of truth.
 
 ## Demo hooks that are useful in interviews
 

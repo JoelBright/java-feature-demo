@@ -70,7 +70,13 @@ Recommendation:
 - But Maven later failed in downstream modules, so the overall project still looked weaker than it really is.
 - Per-module success is useful, but end-to-end green builds are what make aggregate coverage trustworthy.
 
-### 5. Interview-focused projects benefit from practical failure stories
+### 5. The current plan should be the single source of truth
+
+- `inventory-service` already has fast tests for the service, mapper, and entity layers, plus the optimistic-locking integration test.
+- `order-service` is still the main fast-test gap because it only has the outbox integration test.
+- `docs/next-steps-plan.md` should drive the current execution order, while the other docs stay aligned with it.
+
+### 6. Interview-focused projects benefit from practical failure stories
 
 - The project is now strong not just because it includes features, but because it includes realistic failure modes:
   - optimistic locking conflict
@@ -150,3 +156,4 @@ This is useful because it creates an interview-ready testing story:
 - Run targeted module tests before full-suite runs when debugging container-backed failures.
 - Prefer explicit test configuration over clever helper overloads when reliability matters.
 - Update the handoff docs after major milestones or debugging sessions.
+- Keep `docs/next-steps-plan.md` as the canonical plan.

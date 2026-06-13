@@ -116,7 +116,7 @@ mvn -pl analytics-service spring-boot:run
 
 ## Load testing
 
-- k6 scripts live under [load-tests/README.md](/C:/Users/hp/workspace/java-feature-demo/load-tests/README.md).
+- k6 scripts live under [load-tests/README.md](load-tests/README.md).
 - `load-tests/order-steady.js` measures baseline latency and throughput.
 - `load-tests/flash-sale.js` simulates hot-product contention.
 - `load-tests/resilience-check.js` exercises retry and circuit-breaker behavior with the demo customer IDs.
@@ -129,8 +129,8 @@ mvn -pl analytics-service spring-boot:run
 
 ## Performance dashboards
 
-- Prometheus config lives in [monitoring/prometheus/prometheus.yml](/C:/Users/hp/workspace/java-feature-demo/monitoring/prometheus/prometheus.yml).
-- Grafana provisioning and the starter dashboard live under [monitoring/grafana](/C:/Users/hp/workspace/java-feature-demo/monitoring/grafana).
+- Prometheus config lives in [monitoring/prometheus/prometheus.yml](monitoring/prometheus/prometheus.yml).
+- Grafana provisioning and the starter dashboard live under [monitoring/grafana](monitoring/grafana).
 - `docker compose up -d` now brings up Prometheus on `http://localhost:9090` and Grafana on `http://localhost:3000`.
 - Core Spring services expose `/actuator/prometheus` so you can visualize request rate, p95 latency, heap usage, 5xx rate, and GC pause trends.
 
@@ -176,15 +176,15 @@ What this sequence does:
 
 ## JVM tuning notes
 
-- JVM guidance for this project is documented in [docs/jvm-tuning-notes.md](/C:/Users/hp/workspace/java-feature-demo/docs/jvm-tuning-notes.md).
+- JVM guidance for this project is documented in [docs/jvm-tuning-notes.md](docs/jvm-tuning-notes.md).
 - The notes cover heap sizing, G1GC defaults, GC logging, executor saturation, optimistic-lock contention, and outbox backlog analysis.
 
 ## Session docs
 
-- Session handoff summary: [docs/session-handoff-summary.md](/C:/Users/hp/workspace/java-feature-demo/docs/session-handoff-summary.md)
-- Session learnings: [docs/session-learnings.md](/C:/Users/hp/workspace/java-feature-demo/docs/session-learnings.md)
-- Project reference: [docs/project-reference.md](/C:/Users/hp/workspace/java-feature-demo/docs/project-reference.md)
-- Session maintenance process: [docs/session-maintenance-process.md](/C:/Users/hp/workspace/java-feature-demo/docs/session-maintenance-process.md)
+- Session handoff summary: [docs/session-handoff-summary.md](docs/session-handoff-summary.md)
+- Session learnings: [docs/session-learnings.md](docs/session-learnings.md)
+- Project reference: [docs/project-reference.md](docs/project-reference.md)
+- Session maintenance process: [docs/session-maintenance-process.md](docs/session-maintenance-process.md)
 
 ## Summarization log
 

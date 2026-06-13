@@ -25,7 +25,7 @@ The project is in a strong intermediate state:
 - The core architecture is built.
 - Most interview-worthy features are implemented.
 - Documentation has been expanded meaningfully.
-- Some Docker-backed integration tests still need to be made fully green before coverage numbers can be trusted.
+- Some remaining fast-test and polish work still needs to be completed before the project is fully interview-polished.
 
 ## What has been completed
 
@@ -116,65 +116,39 @@ The project is in a strong intermediate state:
 - Expanded `README.md` with architecture, capabilities, observability, tracing, testing, and extension guidance.
 - Added JVM notes under `docs/jvm-tuning-notes.md`.
 - Added load-test documentation under `load-tests/README.md`.
+- Treat `docs/next-steps-plan.md` as the canonical current plan.
 
 ## What is currently pending
 
 ### Highest-priority pending work
 
-The next session should first finish getting all Docker-backed tests to pass consistently. This is the most important unfinished item because coverage analysis is not yet trustworthy until the container-based integration tests complete successfully.
+The next session should focus on `order-service` fast tests first, then the smaller polish items that keep the project presentation-ready.
 
 ### Known active test issues
 
-#### 1. `inventory-service` Docker-backed PostgreSQL test
+#### 1. `inventory-service` fast coverage
 
-Problem discovered:
+The inventory module now has service, mapper, and entity unit coverage in addition to the optimistic-locking integration test.
 
-- PostgreSQL rejected the timezone value `Asia/Calcutta` during test startup.
-- The failure appeared in the Testcontainers-backed integration test for optimistic locking.
+#### 2. `order-service` fast coverage
 
-What has already been done:
+The order module still needs dedicated unit tests around orchestration, outbox transitions, and resilience branches.
 
-- The integration test was updated to force UTC at the JVM level.
-- Additional hardening was started so the datasource/JPA layer can also be pinned to UTC.
+#### 3. Full suite verification
 
-What still needs verification:
-
-- Re-run the `inventory-service` integration test after the UTC hardening.
-- Confirm the Testcontainers-backed PostgreSQL test now passes end-to-end.
-
-#### 2. `order-service` Docker-backed Kafka outbox test
-
-Problem discovered:
-
-- The Kafka consumer in the integration test used `KafkaTestUtils.consumerProps(...)` in a way that produced an invalid config mapping.
-- The observed error was:
-  - `Invalid value PLAINTEXT://localhost:... for configuration enable.auto.commit`
-
-What still needs to be done:
-
-- Replace the helper-based consumer config with explicit Kafka consumer properties.
-- Re-run the `order-service` integration test.
-- Confirm the outbox event is published and consumed successfully.
-
-#### 3. Full Docker-backed suite rerun
-
-After the two fixes above:
-
-- Run `mvn test`
-- Run `mvn verify`
-- Confirm all Testcontainers tests are green.
+The integration path is already represented in the repo, but the next useful verification step is a clean full-suite run after the remaining fast-test gap is addressed.
 
 ### Coverage analysis
 
-Coverage work is pending final verification because:
+Coverage work is still worth rerunning after the next code changes because:
 
-- Earlier runs had very low reported coverage when Docker was unavailable.
-- Later runs improved some module coverage, especially in `product-service`.
-- The overall numbers are still incomplete because `inventory-service` and `order-service` Docker-backed tests were not both green in the same full run.
+- Earlier runs had low reported coverage when Docker was unavailable.
+- The docs now distinguish between already-implemented tests and still-pending fast coverage.
+- Fresh aggregate numbers should be regenerated after the next meaningful code changes.
 
 What the next session should do:
 
-- First get the Docker-backed tests fully passing.
+- First finish the remaining `order-service` fast tests.
 - Then regenerate JaCoCo with `mvn verify`.
 - Then analyze:
   - overall line coverage
@@ -184,7 +158,7 @@ What the next session should do:
 
 ### Optional but high-value follow-up work
 
-Once the Docker-backed tests are green and coverage is reliable, the next useful improvements would be:
+Once the main fast-test gap is closed and coverage is refreshed, the next useful improvements would be:
 
 - Add more non-container unit tests for `order-service`.
 - Add more unit coverage for `inventory-service`.
@@ -195,17 +169,15 @@ Once the Docker-backed tests are green and coverage is reliable, the next useful
 
 ## Known blockers
 
-- `inventory-service` Docker-backed PostgreSQL test still needs final verification after the UTC hardening changes.
-- `order-service` Docker-backed Kafka outbox test still needs its consumer configuration changed from helper-based setup to explicit properties.
-- Full JaCoCo coverage analysis should wait until the Docker-backed suite is green in one complete run.
+- `order-service` still needs dedicated fast tests around orchestration, outbox transitions, and resilience branches.
+- Coverage numbers should be treated as provisional until the next clean full-suite run after any further changes.
 
 ## Recommended next-session execution order
 
-1. Finish the `inventory-service` timezone/testcontainer fix and verify the test.
-2. Fix the `order-service` Kafka consumer config in the integration test and verify the test.
-3. Run the full Docker-backed test suite.
-4. Generate fresh JaCoCo reports.
-5. Summarize true overall coverage and identify the next best coverage gaps.
+1. Add fast unit coverage for `order-service`.
+2. Re-run the module and full-suite tests after any order-service changes.
+3. Refresh JaCoCo coverage from a clean green build.
+4. Summarize the remaining high-value gaps.
 
 ## Useful commands for the next session
 
@@ -220,3 +192,8 @@ docker version
 ## Important caution for the next session
 
 Do not treat the earlier low coverage numbers as final project quality indicators. They were heavily distorted by Docker availability and later by failing integration tests that stopped Maven before all modules could contribute coverage.
+
+## Planning source of truth
+
+- Keep `docs/next-steps-plan.md` as the single source of truth for upcoming work.
+- Update this handoff summary only when the overall project state or priorities change materially.
